@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatBot</title>
+</head>
+<body>
+    <div>
+        <h1>Short Attention Chat</h1>
+        <div>
+            <input id="user_response" type="text" placeholder="Enter input ...">
+            <button id="user_submit">Submit</button>
+        </div>
+        <p id="output"></p>
+        
+    </div>
+
+    <script>
+        const button = document.querySelector("#user_submit");
+        const output = document.querySelector("#output")
+
+        async function getData(input) {
+            url = "http://127.0.0.1:8000/chat";
+            const response = await fetch(url,{
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body : JSON.stringify({"query":input})
+            })
+            const data = await response.json()
+            output.innerText = data.data
+
+        }
+
+
+        button.addEventListener("click",()=>{
+            const input = document.querySelector("#user_response").value;
+            getData(input);
+        })
+    </script>
+
+</body>
+</html>
