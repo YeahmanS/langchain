@@ -1,0 +1,25 @@
+{
+    "title": "scientist",
+    "description" : "schema about random famous scientist",
+    "type":"object",
+    "properties":{
+        "name": {
+            "type" : "str",
+            "description" : "Name of some famous scientist"
+        } ,
+        "date_of_birth":{
+            "type":"datetime",
+            "description": " Their date of birth"
+        },
+        "field_of_study" : {
+            "type" : "str",
+            "description"  : "Their main field of study"
+        },
+        "Findings":{
+            "type":"array",
+            "items":"str",
+            "description":"List of their findings famous research or any contribution they are famous for"
+        }
+    },
+    "required":["name","date_of_birth","field_of_study","findings"]
+}
