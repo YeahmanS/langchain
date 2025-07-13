@@ -42,11 +42,11 @@ unwrap_prompt_value = RunnableLambda(lambda x: x.to_string())
 # Branching logic
 branch_chain = RunnableBranch(
     (
-        lambda x: len(x.split()) <= 20,
+        lambda x: len(x.split()) <= 20, # type: ignore
         RunnableSequence(main_prompt, model, parser)
     ),
     (
-        lambda x: len(x.split()) > 20,
+        lambda x: len(x.split()) > 20, # type: ignore
         RunnableSequence(long_input_prompt, parser)
     ),
     RunnablePassthrough()

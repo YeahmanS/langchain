@@ -41,11 +41,11 @@ input_template = PromptTemplate(template="{instruction}", input_variables=['inst
 # Branching logic
 branch_chain = RunnableBranch(
     (
-        lambda x: len(x['instruction'].split()) <= 20,
+        lambda x: len(x['instruction'].split()) <= 20, # type: ignore
         RunnableSequence(main_prompt, model, parser)
     ),
     (
-        lambda x: len(x['instruction'].split()) > 20,
+        lambda x: len(x['instruction'].split()) > 20, # type: ignore
         RunnableSequence(long_input_prompt, parser)
     ),
     RunnablePassthrough()
